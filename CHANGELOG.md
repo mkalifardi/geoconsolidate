@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 — 2026-12-15
+- Interactive Asaoka analysis with selectable start/end window, equal-interval sample overlay, regression plot, forecast and interval sensitivity.
+- Added fit metrics, sample audit table, synthetic example and duplicate-date validation.
+- Added regression tests for window selection and invalid fits. Design calculation engine unchanged.
+
 ## 0.2.0 — 2026-12-15
 - Added 21 automated numerical benchmark tests and GitHub Actions verification.
 - Published initial verification results and remaining validation scope.
