@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0 — 2026-12-15
+- Shape-specific loading fields and PVD controls.
+- Dimensioned plan and centreline section drawings, live geometry summaries, fit/fixed plan scales and section aspect controls.
+- Added geometry UI and renderer tests. Analytical design engine unchanged.
+
 ## 0.3.0 — 2026-12-15
 - Interactive Asaoka analysis with selectable start/end window, equal-interval sample overlay, regression plot, forecast and interval sensitivity.
 - Added fit metrics, sample audit table, synthetic example and duplicate-date validation.

@@ -5,7 +5,7 @@
 
 ## Features
 - Editable layered soil profile, groundwater and compressibility parameters.
-- Rectangular, square, circular, infinite strip and sloping embankment loads; observation coordinates.
+- Rectangular, square, circular, infinite strip and sloping embankment loads; shape-specific inputs, dimensioned plan and section views, and drawing scale controls.
 - Boussinesq stress distribution, primary NC/OC settlement and staged ramp consolidation.
 - Triangular/square PVD geometry, smear resistance, partial penetration and sensitivity analysis.
 - Monitoring CSV paste, interactive Asaoka regression, forecast and interval sensitivity, JSON model import/export, results CSV and printable report.
@@ -24,6 +24,6 @@ Open index.html locally in a modern browser. No build process, external librarie
 - [Benchmark cases](tests/benchmark-cases.md)
 
 ## Engineering status
-Version 0.3.0 — initial numerical verification completed (21 benchmark tests passed). Field validation and convergence studies remain pending. Not a certified design tool. Do not use it as the sole basis for construction, surcharge removal, stability or acceptance decisions. Independent geotechnical review is required. No confidential site records should be committed to this public repository.
+Version 0.4.0 — initial numerical verification completed (21 benchmark tests passed). Field validation and convergence studies remain pending. Not a certified design tool. Do not use it as the sole basis for construction, surcharge removal, stability or acceptance decisions. Independent geotechnical review is required. No confidential site records should be committed to this public repository.
 
 Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under MIT.

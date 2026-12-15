@@ -1,6 +1,6 @@
 # User guide
 1. Open index.html or the GitHub Pages site.
-2. Enter load shape, footprint dimensions, observation point, fill height, slope and unit weights or uniform pressure. Coordinates are relative to footprint centre.
+2. Enter load shape, footprint dimensions, observation point, fill height, slope and unit weights or uniform pressure. Coordinates are relative to footprint centre. Only fields relevant to the selected load shape are displayed; circular loads use uniform pressure, not fill height. Plan view shows the footprint, dimensions, observation point and A–A cut. Use a fixed drawing scale to compare dimensions without automatic zoom. The section uses equal scales by default; select separate scales for readability. Section A–A is transverse through the footprint centre, not through an off-centre observation point.
 3. Define groundwater and soil layers in order from surface down. Enter total unit weight, e0, Cc, Cr, OCR, Cv, Ch and drainage type. Mark incompressible layers explicitly.
 4. Enable PVD and choose triangular/square pattern, spacing, depth, drain dimensions and smear parameters.
 5. Enter ramp and holding duration. Review geometry, stress profile, settlement curve and layer results. Remaining settlement refers to continued preload.
