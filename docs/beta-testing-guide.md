@@ -26,3 +26,9 @@ For calculation checks, use [benchmark cases](../tests/benchmark-cases.md) and [
 6. Submit with a GitHub account. If you cannot use GitHub, contact the maintainer through the original invitation; ask permission before any anonymized republication.
 
 Feedback is reviewed as time permits; no response time or implementation commitment is guaranteed.
+
+## Before testing
+Allow 10–20 minutes. Start with the synthetic example, record the version displayed in the header, and export a copy of the model before changing inputs. Change one variable at a time and document the expected trend. For monitoring, select a constant-preload period; compare the selected samples and regression fit rather than judging only the forecast. Never use beta output alone to authorize construction or surcharge removal.
+
+## Feedback without GitHub
+A private Google Form can be provisioned using [the setup script](../scripts/create-feedback-form.gs). Until a public responder link is published, contact the maintainer through the original invitation. Do not post private feedback without consent.

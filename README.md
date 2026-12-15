@@ -8,6 +8,8 @@ Try the application using synthetic or authorized data. Report bugs, calculation
 
 [Beta testing guide](docs/beta-testing-guide.md) | [Feedback policy](docs/feedback-policy.md) | [Release notes](docs/releases/v0.4.2.md) | [Automated verification](https://github.com/mkalifardi/geoconsolidate/actions/workflows/verification.yml)
 
+[Screenshot workflow](https://github.com/mkalifardi/geoconsolidate/actions/workflows/screenshots.yml) | [Feedback intake and project setup](docs/community-workflow.md)
+
 ## Features
 - Editable layered soil profile, groundwater and compressibility parameters.
 - Rectangular, square, circular, infinite strip and sloping embankment loads; shape-specific inputs, dimensioned plan and section views, and drawing scale controls.

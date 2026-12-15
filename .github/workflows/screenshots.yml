@@ -1,0 +1,32 @@
+name: Capture beta screenshots
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'scripts/capture-screenshots.cjs'
+      - '.github/workflows/screenshots.yml'
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.52.0
+      - run: npx playwright install --with-deps chromium
+      - name: Capture application
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/geoconsolidate-server.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/index.html >/dev/null && break; sleep 1; done
+          node scripts/capture-screenshots.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geoconsolidate-beta-screenshots
+          path: screenshots/*.png
+          if-no-files-found: error
