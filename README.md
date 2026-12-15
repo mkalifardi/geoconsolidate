@@ -1,5 +1,5 @@
 # GeoConsolidate
-**Ground Improvement Design Studio** — an open-source, browser-based analytical screening tool for preloading and prefabricated vertical drains (PVD).
+**PVD & Preloading Design** — an open-source, browser-based analytical screening tool for preloading and prefabricated vertical drains (PVD).
 
 [Launch application](https://mkalifardi.github.io/geoconsolidate/) | [Calculation methods](docs/calculation-methods.md) | [User guide](docs/user-guide.md) | [Verification](docs/verification-and-validation.md)
 
@@ -24,6 +24,6 @@ Open index.html locally in a modern browser. No build process, external librarie
 - [Benchmark cases](tests/benchmark-cases.md)
 
 ## Engineering status
-Version 0.4.0 — initial numerical verification completed (21 benchmark tests passed). Field validation and convergence studies remain pending. Not a certified design tool. Do not use it as the sole basis for construction, surcharge removal, stability or acceptance decisions. Independent geotechnical review is required. No confidential site records should be committed to this public repository.
+Version 0.4.1 — initial numerical verification completed (21 benchmark tests passed). Field validation and convergence studies remain pending. Not a certified design tool. Do not use it as the sole basis for construction, surcharge removal, stability or acceptance decisions. Independent geotechnical review is required. No confidential site records should be committed to this public repository.
 
 Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under MIT.

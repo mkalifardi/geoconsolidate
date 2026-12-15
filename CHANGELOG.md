@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.1 — 2026-12-15
+- Updated the application subtitle and project description to reflect the current PVD and preloading scope. No calculation changes.
+
 ## 0.4.0 — 2026-12-15
 - Shape-specific loading fields and PVD controls.
 - Dimensioned plan and centreline section drawings, live geometry summaries, fit/fixed plan scales and section aspect controls.
