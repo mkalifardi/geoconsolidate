@@ -1,6 +1,6 @@
 # Public beta testing guide — v0.4.2
 
-[Open GeoConsolidate](https://mkalifardi.github.io/geoconsolidate/) · [Submit feedback](https://github.com/mkalifardi/geoconsolidate/issues/new/choose)
+[Open GeoConsolidate](https://mkalifardi.github.io/geoconsolidate/) · [Google Form](https://docs.google.com/forms/d/e/1FAIpQLSd5Ks-ivQy-ykoz2Nkq74qACBIatBjNIwyQ0GKEnK9FL1Winw/viewform) · [GitHub Issues](https://github.com/mkalifardi/geoconsolidate/issues/new/choose)
 
 GeoConsolidate is a preliminary PVD and preloading analysis tool. Test with synthetic or authorized inputs only. Independent engineering review is required for real design decisions.
 
@@ -23,7 +23,7 @@ For calculation checks, use [benchmark cases](../tests/benchmark-cases.md) and [
 3. Choose the appropriate structured issue form.
 4. Include expected and actual results, steps, units and a minimal reproducible example.
 5. Remove confidential and personal information from all attachments. Exported JSON may contain project names and monitoring data.
-6. Submit with a GitHub account. If you cannot use GitHub, contact the maintainer through the original invitation; ask permission before any anonymized republication.
+6. Submit through GitHub with an account, or use the Google Form without a GitHub account. Anonymized technical feedback is published only with permission.
 
 Feedback is reviewed as time permits; no response time or implementation commitment is guaranteed.
 
@@ -31,4 +31,4 @@ Feedback is reviewed as time permits; no response time or implementation commitm
 Allow 10–20 minutes. Start with the synthetic example, record the version displayed in the header, and export a copy of the model before changing inputs. Change one variable at a time and document the expected trend. For monitoring, select a constant-preload period; compare the selected samples and regression fit rather than judging only the forecast. Never use beta output alone to authorize construction or surcharge removal.
 
 ## Feedback without GitHub
-A private Google Form can be provisioned using [the setup script](../scripts/create-feedback-form.gs). Until a public responder link is published, contact the maintainer through the original invitation. Do not post private feedback without consent.
+Use the [public beta feedback form](https://docs.google.com/forms/d/e/1FAIpQLSd5Ks-ivQy-ykoz2Nkq74qACBIatBjNIwyQ0GKEnK9FL1Winw/viewform). Responses go to a private feedback register. Contact details are optional; consent is required before anonymized technical feedback is published on GitHub. Do not submit confidential project information.
