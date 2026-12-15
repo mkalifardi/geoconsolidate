@@ -1,0 +1,49 @@
+# Calculation methods — v0.1
+
+All equations below describe the initial index.html implementation. Length in m, stress in kPa, unit weight in kN/m³, Cv and Ch in m²/year, time in days, settlement in mm. Band drain dimensions are entered in mm.
+
+## 1. Load geometry
+Uniform pressure q over rectangle L × W, square W × W, circle radius R, or infinite strip width W. Coordinates originate at footprint centre. Embankment pressure inside the rectangular footprint is q(x,y)=γb hb + γf max(0,min(h, d/m)), where d=min(L/2−|x|,W/2−|y|), m=horizontal/vertical slope ratio. Outside, q=0. Service pressure is uniform over the same footprint. Finite loads are integrated on midpoint cells (64 divisions along length; 20–64 across width). Cell force = q A.
+
+## 2. Vertical stress
+Boussinesq point-load kernel integrated over cells:
+ 
+$$\Delta\sigma_z=\sum_j \frac{3q_j A_j z^3}{2\pi[(x-x_j)^2+(y-y_j)^2+z^2]^{5/2}}.$$
+
+For an infinite strip, let b=W/2 and f(v)=atan(v/z)+vz/(v²+z²). Then Δσz=q[f(b−y)−f(−b−y)]/π. Finite-area midpoint integration requires mesh convergence checks, particularly near the surface.
+
+## 3. Initial stress
+At each sublayer midpoint, total stress is cumulative overburden plus half the sublayer self-weight. Hydrostatic u=γw max(0,z−GWL). Effective stress σ'=σ−u. The code rejects nonpositive effective stress. Layers are split at groundwater and PVD tip depths; supplied unit weights are treated as total unit weights.
+
+## 4. Primary settlement
+Preconsolidation stress pc=OCR × σ'. For a positive stress increment d, final stress sf=σ'+d:
+
+$$S=\frac{1000H}{1+e_0}\left[C_r\log_{10}\frac{\min(s_f,p_c)}{\sigma'}+C_c\max(0,\log_{10}\frac{s_f}{p_c})\right].$$
+
+NC is OCR=1. Noncompressible layers contribute zero settlement but retain overburden. Service and preload ultimate settlements are evaluated separately. No unloading/reloading path is simulated.
+
+## 5. Vertical consolidation
+Tv=Cv(t/365)/Hdr². Hdr is the original layer thickness for single drainage, half for double drainage; splitting a layer does not shorten this assigned path. For Tv<0.05, Uv≈2√(Tv/π); otherwise use 15 terms of
+
+$$U_v=1-\sum_{j=0}^{\infty}\frac{8}{\pi^2(2j+1)^2}\exp[-(2j+1)^2\pi^2T_v/4].$$
+
+## 6. Radial consolidation
+Influence diameter de=1.05s (triangular) or 1.128s (square). Equivalent band drain diameter dw=2(w+t)/π, with band dimensions converted to m. Define n=de/dw, smear ratio sm=ds/dw and permeability ratio kr=kh/ks.
+
+$$F=\ln(n/s_m)+k_r\ln(s_m)-0.75$$
+
+$$U_r=1-\exp[-8C_h(t/365)/(d_e^2F)].$$
+
+This is a simplified large-n Hansbo resistance formulation without well resistance. Ur=0 for untreated sublayers or observation points outside the footprint. Require F>0 and smear diameter smaller than influence diameter.
+
+## 7. Combined consolidation and loading ramp
+Carrillo: U=1−(1−Uv)(1−Ur). Divide planned ramp duration into 20 equal increments, applied at their time midpoints. Settlement increment i equals S(iΔσ/20)−S((i−1)Δσ/20). Superpose increment × U(elapsed time since increment); response is zero before loading. Report S at ramp+hold and weighted U=S(t)/Sultimate. Remaining primary settlement=Sultimate−S(t), under unchanged preload, NOT post-removal residual.
+
+## 8. PVD quantities
+Cell area s²√3/2 for triangular and s² for square. N=ceil(footprint area/cell area); total penetration=N×depth. This is an estimate, not a surveyed layout. Infinite-strip quantities are undefined.
+
+## 9. Sensitivity
+One-at-a-time parameter sweeps recalculate the entire analytical model. They are deterministic screening scenarios, not confidence intervals or an optimization.
+
+## 10. Asaoka
+Interpolate observations to equal time intervals within a user-selected constant-load window. Fit Sn=a+bSn−1 by ordinary least squares. Ultimate=a/(1−b). Require at least four pairs, 0≤b<1 and ultimate≥latest measured settlement. U=latest/ultimate. Results depend strongly on window selection, interpolation and load history; no automatic acceptance decision is made.

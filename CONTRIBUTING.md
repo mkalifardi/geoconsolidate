@@ -1,0 +1,2 @@
+# Contributing
+Open an issue describing the engineering problem, equations, units, reference and reproducible example. Use a feature branch and pull request. Include benchmark tests, expected values, numerical tolerances and documentation of limitations. Never commit confidential project data, credentials or unlicensed materials. Clearly distinguish verified, experimental and planned capabilities. Changes to engineering formulas require independent review.
