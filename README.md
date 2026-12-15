@@ -8,7 +8,7 @@ Try the application using synthetic or authorized data. Report bugs, calculation
 
 [Beta testing guide](docs/beta-testing-guide.md) | [Feedback policy](docs/feedback-policy.md) | [Release notes](docs/releases/v0.4.2.md) | [Automated verification](https://github.com/mkalifardi/geoconsolidate/actions/workflows/verification.yml)
 
-[Screenshot workflow](https://github.com/mkalifardi/geoconsolidate/actions/workflows/screenshots.yml) | [Feedback intake and project setup](docs/community-workflow.md)
+[Screenshot workflow](https://github.com/mkalifardi/geoconsolidate/actions/workflows/screenshots.yml) | [Feedback intake and project setup](docs/community-workflow.md) | [Development board](https://github.com/users/mkalifardi/projects/2) | [Engineering backlog](https://github.com/mkalifardi/geoconsolidate/issues)
 
 ## Features
 - Editable layered soil profile, groundwater and compressibility parameters.
