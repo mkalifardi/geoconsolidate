@@ -1,0 +1,30 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+// Execute the actual shipped inline JavaScript, not a reimplementation.
+// Stub DOM elements and timers; rendering is deliberately not exercised here.
+const elements = new Map();
+function element(){return {value:'',append(){},replaceChildren(){},add(){},style:{}}}
+const ctx = vm.createContext({document:{getElementById(id){if(!elements.has(id))elements.set(id,element());return elements.get(id)},createElement:element},Option:function(){},setTimeout(){},clearTimeout(){},structuredClone});
+const html = fs.readFileSync('index.html','utf8');
+const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+vm.runInContext(script,ctx,{filename:'index.html'});
+const call = (expr)=>vm.runInContext(expr,ctx);
+function near(actual,expected,tol){assert.ok(Number.isFinite(actual)&&Math.abs(actual-expected)<=tol,`actual=${actual}, expected=${expected}, tolerance=${tol}`)}
+test('B01 NC compression',()=>near(call('settle({comp:true,e:1,cc:.4,cr:.05,ocr:1},10,100,100)'),602.0599913,.0001));
+test('B02 OC compression',()=>near(call('settle({comp:true,e:1,cc:.4,cr:.05,ocr:2},10,100,100)'),75.2574989,.0001));
+test('B02b transition across yield',()=>near(call('settle({comp:true,e:1,cc:.4,cr:.05,ocr:1.5},10,100,100)'),5000*(.05*Math.log10(1.5)+.4*Math.log10(4/3)),.0001));
+for(const z of [2,5,10,15,20,30]) test('B03 circular centre z='+z,()=>near(call(`(()=>{let a={...defaults(),shape:'circle',radius:10,q:100};return stress(a,grid(a),${z})})()`),100*(1-(1+(10/z)**2)**(-1.5)),.01*100*(1-(1+(10/z)**2)**(-1.5))));
+test('B04 infinite strip',()=>near(call("stress({...defaults(),shape:'strip',width:20,q:100},[],10)"),81.83098862,.0001));
+test('B05 vertical U90',()=>near(call('uv(.848)'),.9,.001));
+test('B05b early time',()=>near(call('uv(.01)'),.1128379167,.000001));
+test('B06 Carrillo',()=>near(call("response({cv:.197*365,hdr:1,treated:true,ch:Math.log(5)*365/8,de:1,F:1},1,{})"),.9,.001));
+test('B07 square quantity',()=>assert.equal(call("analyze({...defaults(),shape:'square',width:10,pattern:'square',spacing:1,depth:20}).count"),100));
+test('B08 triangular quantity',()=>assert.equal(call("analyze({...defaults(),shape:'square',width:10,spacing:1}).count"),116));
+test('B09 Asaoka synthetic through monitoring function',()=>{call("document.getElementById('actual').value=Array.from({length:16},(_,i)=>[i*7,500*(1-.8**i)].join(',')).join('\\n');document.getElementById('astart').value=0;document.getElementById('astep').value=7; monitoring()");assert.match(call("document.getElementById('asaoka').textContent"),/ultimate 500\.00 mm/)});
+test('B10 zero pressure',()=>{let r=call("analyze({...defaults(),shape:'rectangle',q:0,service:0})");assert.equal(r.ultimate,0);assert.equal(r.end,0);assert.ok(Number.isNaN(r.U))});
+test('B11 Hansbo radial response',()=>{const de=1.365,dw=2*.104/Math.PI,F=Math.log(de/dw)-.75+4*Math.log(2),t=120;near(call(`response({cv:0,hdr:1,treated:true,ch:8,de:${de},F:${F}},${t},{})`),1-Math.exp(-8*8*t/365/de**2/F),1e-12)});
+test('B12 partial penetration',()=>{let r=call("analyze({...defaults(),depth:15})");assert.ok(r.rows.some(l=>l.treated));assert.ok(r.rows.every(l=>l.treated?l.top+l.H<=15:l.top>=15))});
+test('B13 loading superposition monotonic and bounded',()=>{let r=call("(()=>{let a=defaults(),r=analyze(a);return {ultimate:r.ultimate,series:curve(a,r)}})()");assert.ok(r.series.every((p,i)=>p[1]>=0&&p[1]<=r.ultimate+1e-8&&(!i||p[1]>=r.series[i-1][1]-1e-8)))});
+test('B14 disabled PVD',()=>{let r=call("analyze({...defaults(),enabled:'no'})");assert.equal(r.count,0);assert.ok(r.rows.every(l=>!l.treated))});
