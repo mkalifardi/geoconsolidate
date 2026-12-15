@@ -1,0 +1,42 @@
+[
+  {
+    "name": "bug",
+    "color": "d73a4a",
+    "description": "Unexpected application behaviour"
+  },
+  {
+    "name": "calculation-review",
+    "color": "1d76db",
+    "description": "Engineering methods or numerical discrepancies"
+  },
+  {
+    "name": "enhancement",
+    "color": "a2eeef",
+    "description": "New functionality"
+  },
+  {
+    "name": "usability",
+    "color": "fbca04",
+    "description": "Interface and visualization feedback"
+  },
+  {
+    "name": "benchmark",
+    "color": "0e8a16",
+    "description": "Independent verification or validation case"
+  },
+  {
+    "name": "needs-triage",
+    "color": "ededed",
+    "description": "New feedback awaiting review"
+  },
+  {
+    "name": "needs-reproduction",
+    "color": "f9d0c4",
+    "description": "Further reproducible inputs required"
+  },
+  {
+    "name": "engineering-critical",
+    "color": "b60205",
+    "description": "Potentially material engineering calculation issue"
+  }
+]

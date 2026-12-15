@@ -1,0 +1,33 @@
+name: Configure feedback labels
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/feedback-labels.yml'
+      - '.github/feedback-labels.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  labels:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create missing feedback labels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          existing=$(gh api --paginate "repos/$GITHUB_REPOSITORY/labels" --jq '.[].name')
+          while IFS= read -r row; do
+            name=$(jq -r '.name' <<< "$row")
+            color=$(jq -r '.color' <<< "$row")
+            description=$(jq -r '.description' <<< "$row")
+            if grep -Fxq -- "$name" <<< "$existing"; then
+              echo "Existing: $name"
+            else
+              gh label create "$name" --repo "$GITHUB_REPOSITORY" --color "$color" --description "$description"
+            fi
+          done < <(jq -c '.[]' .github/feedback-labels.json)
+          gh label list --repo "$GITHUB_REPOSITORY" --limit 100

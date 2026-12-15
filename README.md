@@ -3,6 +3,11 @@
 
 [Launch application](https://mkalifardi.github.io/geoconsolidate/) | [Calculation methods](docs/calculation-methods.md) | [User guide](docs/user-guide.md) | [Verification](docs/verification-and-validation.md)
 
+## Public beta — feedback welcome
+Try the application using synthetic or authorized data. Report bugs, calculation discrepancies, usability issues, feature requests or independent benchmark cases through [structured GitHub issue forms](https://github.com/mkalifardi/geoconsolidate/issues/new/choose). A GitHub account is required to submit an issue. Issues and attachments are public; do not include confidential or personal information.
+
+[Beta testing guide](docs/beta-testing-guide.md) | [Feedback policy](docs/feedback-policy.md) | [Release notes](docs/releases/v0.4.2.md) | [Automated verification](https://github.com/mkalifardi/geoconsolidate/actions/workflows/verification.yml)
+
 ## Features
 - Editable layered soil profile, groundwater and compressibility parameters.
 - Rectangular, square, circular, infinite strip and sloping embankment loads; shape-specific inputs, dimensioned plan and section views, and drawing scale controls.
@@ -24,6 +29,6 @@ Open index.html locally in a modern browser. No build process, external librarie
 - [Benchmark cases](tests/benchmark-cases.md)
 
 ## Engineering status
-Version 0.4.1 — initial numerical verification completed (21 benchmark tests passed). Field validation and convergence studies remain pending. Not a certified design tool. Do not use it as the sole basis for construction, surcharge removal, stability or acceptance decisions. Independent geotechnical review is required. No confidential site records should be committed to this public repository.
+Version 0.4.2 (Public Beta) — initial numerical verification completed (21 benchmark tests passed). Field validation and convergence studies remain pending. Not a certified design tool. Do not use it as the sole basis for construction, surcharge removal, stability or acceptance decisions. Independent geotechnical review is required. No confidential site records should be committed to this public repository.
 
 Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under MIT.

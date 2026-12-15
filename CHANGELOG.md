@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.2 — 2026-12-15 — Public Beta
+- Added five structured feedback forms, category and triage labels, and a label provisioning workflow.
+- Added application feedback links, beta testing guide, feedback policy and contribution templates.
+- No changes to the engineering calculation JavaScript. Existing automated verification remains the release check.
+
 ## 0.4.1 — 2026-12-15
 - Updated the application subtitle and project description to reflect the current PVD and preloading scope. No calculation changes.
 

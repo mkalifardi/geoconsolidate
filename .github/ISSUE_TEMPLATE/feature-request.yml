@@ -1,0 +1,69 @@
+name: "Feature request"
+description: "Propose a new capability or engineering method."
+title: "[Feature]: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: "This is a public issue. Use synthetic or authorized data only. Remove project names, coordinates, personal details and confidential attachments. Search existing issues first."
+  - type: input
+    id: version
+    attributes:
+      label: Application version
+      placeholder: "0.4.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options:
+        - Soil stratigraphy
+        - Loading geometry and stress
+        - PVD configuration
+        - Settlement and consolidation
+        - Sensitivity
+        - Monitoring and Asaoka
+        - Import, export or other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and operating system
+      placeholder: "Chrome / Windows 11"
+    validations:
+      required: false
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Engineering problem"
+      description: "What problem should the feature solve?"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "Proposed functionality"
+      description: "Describe the workflow, inputs and outputs."
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: "Acceptance criteria or reference"
+      description: "How could the improvement be verified?"
+    validations:
+      required: false
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Supporting material (optional)
+      description: "Attach sanitized screenshots, model JSON, CSV or public references only."
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Public submission
+      options:
+        - label: "I understand that this issue is public and I have removed confidential and personal information and have permission to share any attachments."
+          required: true

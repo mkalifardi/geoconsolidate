@@ -1,0 +1,28 @@
+# Public beta testing guide — v0.4.2
+
+[Open GeoConsolidate](https://mkalifardi.github.io/geoconsolidate/) · [Submit feedback](https://github.com/mkalifardi/geoconsolidate/issues/new/choose)
+
+GeoConsolidate is a preliminary PVD and preloading analysis tool. Test with synthetic or authorized inputs only. Independent engineering review is required for real design decisions.
+
+## Suggested tests
+| Module | Try | Check |
+|---|---|---|
+| Soil | Add layers, change groundwater and OCR | Depth boundaries, effective stress, units |
+| Loading | Switch all five shapes and vary dimensions | Relevant inputs, plan/section labels, stress trends |
+| PVD | Switch pattern, spacing, depth or disable drains | Quantities, treated depth, consolidation trends |
+| Settlement | Compare simple NC/OC cases | Settlement against independent calculations |
+| Sensitivity | Sweep one design variable | Trends, invalid inputs, consistency |
+| Monitoring | Load synthetic example; vary start/end and interval | Selected samples, pairs, fit and forecast |
+| Files | Export and reopen synthetic JSON, export CSV | Reproducibility and units |
+
+For calculation checks, use [benchmark cases](../tests/benchmark-cases.md) and [calculation methods](calculation-methods.md).
+
+## Submit a report
+1. Record the version, browser, operating system and module.
+2. Search existing issues; comment on a matching issue instead of duplicating it.
+3. Choose the appropriate structured issue form.
+4. Include expected and actual results, steps, units and a minimal reproducible example.
+5. Remove confidential and personal information from all attachments. Exported JSON may contain project names and monitoring data.
+6. Submit with a GitHub account. If you cannot use GitHub, contact the maintainer through the original invitation; ask permission before any anonymized republication.
+
+Feedback is reviewed as time permits; no response time or implementation commitment is guaranteed.

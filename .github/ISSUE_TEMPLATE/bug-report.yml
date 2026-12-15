@@ -1,0 +1,69 @@
+name: "Bug report"
+description: "Report unexpected behaviour or an application error."
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: "This is a public issue. Use synthetic or authorized data only. Remove project names, coordinates, personal details and confidential attachments. Search existing issues first."
+  - type: input
+    id: version
+    attributes:
+      label: Application version
+      placeholder: "0.4.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options:
+        - Soil stratigraphy
+        - Loading geometry and stress
+        - PVD configuration
+        - Settlement and consolidation
+        - Sensitivity
+        - Monitoring and Asaoka
+        - Import, export or other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and operating system
+      placeholder: "Chrome / Windows 11"
+    validations:
+      required: false
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to reproduce"
+      description: "Include the smallest reproducible example."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected behaviour"
+      description: "What should happen?"
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: "Actual behaviour"
+      description: "What happened? Include error messages."
+    validations:
+      required: true
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Supporting material (optional)
+      description: "Attach sanitized screenshots, model JSON, CSV or public references only."
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Public submission
+      options:
+        - label: "I understand that this issue is public and I have removed confidential and personal information and have permission to share any attachments."
+          required: true

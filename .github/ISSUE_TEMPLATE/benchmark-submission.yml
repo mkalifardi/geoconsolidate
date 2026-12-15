@@ -1,0 +1,76 @@
+name: "Benchmark submission"
+description: "Contribute an analytical or authorized validation case."
+title: "[Benchmark]: "
+labels: ["benchmark", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: "This is a public issue. Use synthetic or authorized data only. Remove project names, coordinates, personal details and confidential attachments. Search existing issues first."
+  - type: input
+    id: version
+    attributes:
+      label: Application version
+      placeholder: "0.4.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options:
+        - Soil stratigraphy
+        - Loading geometry and stress
+        - PVD configuration
+        - Settlement and consolidation
+        - Sensitivity
+        - Monitoring and Asaoka
+        - Import, export or other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and operating system
+      placeholder: "Chrome / Windows 11"
+    validations:
+      required: false
+  - type: textarea
+    id: source
+    attributes:
+      label: "Reference and permission"
+      description: "Provide citation, URL or data provenance and permission basis."
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: "Benchmark inputs and assumptions"
+      description: "Supply geometry, units, boundary conditions and material parameters."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected results and tolerance"
+      description: "Give reference values, derivation and proposed numerical tolerance."
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: "GeoConsolidate results"
+      description: "Provide computed values and differences if available."
+    validations:
+      required: false
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Supporting material (optional)
+      description: "Attach sanitized screenshots, model JSON, CSV or public references only."
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Public submission
+      options:
+        - label: "I understand that this issue is public and I have removed confidential and personal information and have permission to share any attachments."
+          required: true

@@ -1,0 +1,69 @@
+name: "UI/UX feedback"
+description: "Suggest improvements to controls, charts or drawings."
+title: "[UX]: "
+labels: ["usability", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: "This is a public issue. Use synthetic or authorized data only. Remove project names, coordinates, personal details and confidential attachments. Search existing issues first."
+  - type: input
+    id: version
+    attributes:
+      label: Application version
+      placeholder: "0.4.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options:
+        - Soil stratigraphy
+        - Loading geometry and stress
+        - PVD configuration
+        - Settlement and consolidation
+        - Sensitivity
+        - Monitoring and Asaoka
+        - Import, export or other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and operating system
+      placeholder: "Chrome / Windows 11"
+    validations:
+      required: false
+  - type: textarea
+    id: task
+    attributes:
+      label: "Task attempted"
+      description: "What were you trying to do?"
+    validations:
+      required: true
+  - type: textarea
+    id: difficulty
+    attributes:
+      label: "Usability issue"
+      description: "What was unclear or difficult?"
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: "Suggested improvement"
+      description: "Describe the preferred interaction or drawing."
+    validations:
+      required: false
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Supporting material (optional)
+      description: "Attach sanitized screenshots, model JSON, CSV or public references only."
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Public submission
+      options:
+        - label: "I understand that this issue is public and I have removed confidential and personal information and have permission to share any attachments."
+          required: true
