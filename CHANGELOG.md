@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Monitoring: full-width sampling interval sensitivity table, consistent result-table alignment, selected interval legend and responsive overflow checks. Calculation JavaScript unchanged.
+
 ## 0.4.2 — 2026-12-15 — Public Beta
 - Added five structured feedback forms, category and triage labels, and a label provisioning workflow.
 - Added application feedback links (Google Form and GitHub Issues), beta testing guide, feedback policy and contribution templates.

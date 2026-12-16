@@ -16,6 +16,19 @@ const fs = require('node:fs');
   await page.locator('#sensitivity').screenshot({path:'screenshots/06-sensitivity.png'});
   await page.locator('#aexample').click();
   await page.waitForFunction(()=>document.querySelector('#asaoka').textContent.includes('ultimate'));
+  await page.locator('#amon').click();
+  const table = page.locator('#asensitivity');
+  if(await table.locator('thead th').count()!==7) throw Error('Expected seven sampling sensitivity columns');
+  if(await table.locator('tbody tr').count()<4) throw Error('Missing sensitivity rows');
+  for(const width of [1440,1024,768,390]){
+    await page.setViewportSize({width,height:1000});
+    const layout=await table.evaluate(t=>{const w=t.parentElement,sec=t.closest('section');return {table:t.scrollWidth,wrapper:w.clientWidth,wrapperRight:w.getBoundingClientRect().right,sectionRight:sec.getBoundingClientRect().right,scroll:getComputedStyle(w).overflowX}});
+    if(layout.wrapperRight>layout.sectionRight+1)throw Error('Sensitivity wrapper overflows monitoring section at '+width);
+    if(width>=768&&layout.table>layout.wrapper+1)throw Error('Sensitivity table requires scrolling at '+width);
+    if(layout.table>layout.wrapper+1&&!['auto','scroll'].includes(layout.scroll))throw Error('Sensitivity overflow not scrollable at '+width);
+  }
+  await page.setViewportSize({width:1440,height:1000});
+  await page.locator('.monitor-interval').screenshot({path:'screenshots/08-interval-sensitivity.png'});
   await page.locator('#monitor').screenshot({path:'screenshots/07-asaoka.png'});
   await browser.close();
   if(errors.length)throw Error(errors.join('\n'));
