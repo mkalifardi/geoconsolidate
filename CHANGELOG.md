@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.4 — 2026-12-16
+- Shared synthetic two-rate settlement example for both observational methods; independent fit windows and explicit datum; suppress invalid Asaoka fit and forecast, retain diagnostics.
+- Exact method-specific synthetic datasets retained in automated tests.
+
 ## 0.4.3 — 2026-12-16 — Public Beta
 - Added conventional hyperbolic settlement prediction with explicit reference datum, transformed regression plot, comparison table and synthetic example. Tan modified method remains pending (#14).
 - Added numerical and browser regression checks; analytical design engine and Asaoka fit unchanged.

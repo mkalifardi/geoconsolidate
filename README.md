@@ -31,6 +31,6 @@ Open index.html locally in a modern browser. No build process, external librarie
 - [Benchmark cases](tests/benchmark-cases.md)
 
 ## Engineering status
-Version 0.4.3 (Public Beta) — initial numerical verification completed (21 benchmark tests passed). Field validation and convergence studies remain pending. Not a certified design tool. Do not use it as the sole basis for construction, surcharge removal, stability or acceptance decisions. Independent geotechnical review is required. No confidential site records should be committed to this public repository.
+Version 0.4.4 (Public Beta) — initial numerical verification completed (21 benchmark tests passed). Field validation and convergence studies remain pending. Not a certified design tool. Do not use it as the sole basis for construction, surcharge removal, stability or acceptance decisions. Independent geotechnical review is required. No confidential site records should be committed to this public repository.
 
 Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under MIT.

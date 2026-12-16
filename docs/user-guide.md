@@ -10,3 +10,6 @@
 
 ## Conventional hyperbolic monitoring (v0.4.3)
 Load the hyperbolic synthetic example to obtain a 500 mm ultimate estimate. Enter the reference day and cumulative settlement independently of the common regression window; use a constant-load period. Click Apply monitoring. Review the transformed plot, excluded readings, fit status and comparison with Asaoka. JSON export preserves the reference and forecast setting. Do not treat the observed/ultimate ratio as verified consolidation or use it alone to approve unloading. Modified Tan analysis remains pending.
+
+## Shared monitoring example (0.4.4)
+The single shared synthetic example uses a 42-day loading ramp followed by two exponential components with nominal asymptote 500 mm. Both methods fit days 84–280 by default, with hyperbolic reference day 42 and settlement 90 mm; estimates differ and are not ground truth. Optional separate hyperbolic fit windows are saved in JSON. Invalid Asaoka fits are not plotted as predictions; diagnostic coefficients and interval table remain. Exact synthetic hyperbolic data are retained only in tests. Inspired by the common-observation comparison in Pham et al. (2022), DOI 10.5614/j.eng.technol.sci.2022.54.5.1; synthetic data are not digitized from that study.
