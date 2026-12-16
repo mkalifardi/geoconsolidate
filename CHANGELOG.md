@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.4.3 — 2026-12-16 — Public Beta
+- Added conventional hyperbolic settlement prediction with explicit reference datum, transformed regression plot, comparison table and synthetic example. Tan modified method remains pending (#14).
+- Added numerical and browser regression checks; analytical design engine and Asaoka fit unchanged.
+
+## Monitoring layout fixes
 - Monitoring: full-width sampling interval sensitivity table, consistent result-table alignment, selected interval legend and responsive overflow checks. Calculation JavaScript unchanged.
 
 ## 0.4.2 — 2026-12-15 — Public Beta

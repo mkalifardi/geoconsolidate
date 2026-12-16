@@ -7,3 +7,6 @@
 6. Run sensitivity sweeps; compare scenarios without treating a single parameter sweep as uncertainty quantification.
 7. For monitoring, paste two numeric columns (elapsed day, positive downward settlement mm), select a constant-load start/end and equal interval. The selected samples, regression pairs, fit line, forecast and interval sensitivity update when controls change. Apply monitoring after editing the raw readings. A synthetic example demonstrates sensitivity to window selection. Confirm the time origin and screen changing loads; forecast is conditional on constant preload.
 8. Export model JSON and results CSV; retain inputs, version and independent calculation notes with any analysis. Print a report if required.
+
+## Conventional hyperbolic monitoring (v0.4.3)
+Load the hyperbolic synthetic example to obtain a 500 mm ultimate estimate. Enter the reference day and cumulative settlement independently of the common regression window; use a constant-load period. Click Apply monitoring. Review the transformed plot, excluded readings, fit status and comparison with Asaoka. JSON export preserves the reference and forecast setting. Do not treat the observed/ultimate ratio as verified consolidation or use it alone to approve unloading. Modified Tan analysis remains pending.
