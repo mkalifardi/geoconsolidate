@@ -40,7 +40,17 @@ const fs = require('node:fs');
   await page.locator('#spexample').click();
   if(await page.locator('#spobs option').count()!==3)throw Error('Expected three spatial observation points');
   if(await page.locator('#sptable tbody tr').count()!==3)throw Error('Missing spatial comparison rows');
+  if(await page.locator('#spmap .site-grid-line').count()<4)throw Error('Site coordinate grid missing');
+  if(!(await page.locator('#spmap').textContent()).includes('(0.0, 0.0)'))throw Error('Site origin missing');
+  for(const width of [1440,1024,768,390]){
+    await page.setViewportSize({width,height:1000});
+    const layout=await page.locator('#spchart').evaluate(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height,available:el.parentElement.clientWidth}));
+    if(layout.width>720.5||layout.width>layout.available+1||Math.abs(layout.height/layout.width-270/500)>.02)throw Error('Spatial settlement chart size mismatch at '+width);
+  }
+  await page.setViewportSize({width:1440,height:1000});
   await page.locator('#spatial').screenshot({path:'screenshots/10-spatial.png'});
+  await page.locator('#spmap').screenshot({path:'screenshots/11-spatial-grid.png'});
+  await page.locator('#spchart').screenshot({path:'screenshots/12-spatial-settlement-chart.png'});
   await page.selectOption('#spobs','SP-02');
   if(!(await page.locator('#spsoilname').textContent()).includes('BH-02'))throw Error('Wrong assigned profile');
   await page.locator('#actual').fill('0,0\n7,12');

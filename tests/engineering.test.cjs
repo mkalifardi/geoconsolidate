@@ -71,3 +71,21 @@ test('Spatial invalid monitoring data is isolated to the affected point',()=>{
  const r=call("(()=>{const a=defaults(),s=spatialExample(a);s.observations[0].monitor.actual='0,0\\n0,1';return spatialResults(a,s)})()");
  assert.equal(r[0].asaokaStatus,'Invalid data');assert.equal(r[1].asaokaStatus,'Valid');assert.equal(r[1].hyperbolicStatus,'Valid');
 });
+
+
+test('Spatial coordinate grid is equal-scale, origin-aligned and adapts to treatment extent',()=>{
+ const g=call("spatialGrid({...defaults(),shape:'rectangle',length:100,width:50},[])");
+ assert.equal(g.step,10);assert.ok(g.xticks.includes(0)&&g.yticks.includes(0));assert.equal(g.left,-50);assert.equal(g.right,50);assert.ok(g.top<=-25&&g.bottom>=25);
+ const larger=call("spatialGrid({...defaults(),shape:'rectangle',length:1000,width:500},[])");
+ assert.equal(larger.step,100);near(larger.scale,g.scale/10,1e-12);assert.ok(larger.xticks.includes(0));
+ const outside=call("spatialGrid({...defaults(),shape:'rectangle',length:100,width:50},[{x:230,y:-78}])");
+ assert.ok(outside.right>=230&&outside.top<=-78);assert.ok(outside.xticks.includes(0)&&outside.yticks.includes(0));
+ const circle=call("spatialGrid({...defaults(),shape:'circle',radius:15},[])");
+ assert.ok(circle.left<=-15&&circle.right>=15&&circle.top<=-15&&circle.bottom>=15);
+ assert.equal(call("spatialGrid({...defaults(),shape:'rectangle',length:0,width:50},[])"),null);
+});
+test('Spatial plan renders visible grid and fixed coordinate origin',()=>{
+ call('spatialMap()');
+ const html=call("$('spmap').innerHTML");
+ assert.match(html,/site-grid-line/);assert.match(html,/\(0\.0, 0\.0\)/);assert.match(html,/Grid:/);
+});
