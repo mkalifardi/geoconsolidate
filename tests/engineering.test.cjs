@@ -110,3 +110,19 @@ test('Selecting borehole on plan preserves observation data and model; selecting
  call("spatialChoose('obs','SP-02')");
  assert.equal(call('spatialEditor().id'),'BH-02');assert.equal(call('spatialCurrent().id'),'SP-02');assert.match(call("$('spmap').innerHTML"),/data-kind="obs" data-id="SP-02"/);
 });
+
+
+test('Multi-borehole log layout follows actual X and Y projections and independent depths',()=>{
+ const result=call("(()=>{const a=defaults(),p=spatialExample(a).boreholes;p[0].x=15;p[0].y=-20;p[1].x=-25;p[1].y=10;const x=boreholeLogLayout(p,'x',a),y=boreholeLogLayout(p,'y',a);return {x:x.columns.map(c=>[c.profile.id,c.anchor,c.depth]),y:y.columns.map(c=>[c.profile.id,c.anchor,c.depth]),max:x.depthMax}})()");
+ assert.equal(result.x[0][0],'BH-02');assert.equal(result.y[0][0],'BH-01');assert.ok(result.x[0][1]<result.x[1][1]);assert.notEqual(result.x[0][2],result.x[1][2]);assert.ok(result.max>=Math.max(result.x[0][2],result.x[1][2]));
+});
+test('Coincident projections retain their true anchors while columns separate, including 30 boreholes',()=>{
+ const g=call("(()=>{const a=defaults(),b=spatialLegacy(a,spatialMonitorDefaults()).boreholes[0];return boreholeLogLayout(Array.from({length:30},(_,i)=>({...b,id:'BH-'+i,x:0,y:i})), 'x',a)})()");
+ assert.equal(g.columns.length,30);assert.ok(g.columns.every(c=>c.anchor===g.columns[0].anchor));assert.ok(g.columns.every((c,i)=>i===0||c.x-g.columns[i-1].x>=112-1e-8));assert.ok(g.columns[0].x>=g.first);assert.ok(g.columns.at(-1).x<=g.last);
+});
+test('Borehole log renderer draws every profile and groundwater, and updates after adding a borehole',()=>{
+ call("m=defaults();spatial=spatialExample(m);spatialActivate('SP-01');renderBoreholeLogs()");
+ let html=call("$('bhlogs').innerHTML");assert.equal((html.match(/class="bh-log sp-marker"/g)||[]).length,2);assert.match(html,/BH-01/);assert.match(html,/BH-02/);assert.match(html,/class="bh-gwl"/);
+ call("spatialAddBorehole();$('bhaxis').value='y';renderBoreholeLogs()");
+ html=call("$('bhlogs').innerHTML");assert.equal((html.match(/class="bh-log sp-marker"/g)||[]).length,3);assert.match(html,/Projected y coordinate/);assert.match(html,/BH-03/);assert.equal(call("$('bhprofile').value"),'BH-03');
+});
