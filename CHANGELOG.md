@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- Add a dependency-free Python analytical and observational engine, browser JSON compatibility, CLI, optional quadrature refinement and automated numerical/web parity tests.
+- No changes to browser engineering calculations. Python remains experimental pending independent verification and field validation.
+
 ## 0.4.4 — 2026-12-16
 - Shared synthetic two-rate settlement example for both observational methods; independent fit windows and explicit datum; suppress invalid Asaoka fit and forecast, retain diagnostics.
 - Exact method-specific synthetic datasets retained in automated tests.

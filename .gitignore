@@ -6,3 +6,8 @@ private/
 project-data/
 *.xlsx
 *.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
