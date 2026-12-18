@@ -12,7 +12,7 @@ Try the application using synthetic or authorized data. Report bugs, calculation
 
 ## Features
 - Editable layered soil profile, groundwater and compressibility parameters.
-- Rectangular, square, circular, infinite strip and sloping embankment loads; shape-specific inputs, dimensioned plan and section views, and drawing scale controls.
+- Rectangular, square, circular, infinite strip and sloping embankment loads; shape-specific inputs, dimensioned plan and section views, drawing scale controls, and spatial Section A–A with interpreted soil, groundwater and nominal PVD penetration.
 - Boussinesq stress distribution, primary NC/OC settlement and staged ramp consolidation.
 - Triangular/square PVD geometry, smear resistance, partial penetration and sensitivity analysis.
 - Multiple borehole profiles, coordinate-linked observation points, independent monitoring histories, shared load/PVD settings, interactive site plan, editable location rows, projected multi-borehole stratigraphy and spatial comparison CSV.
@@ -45,6 +45,6 @@ See the [Python guide](docs/python-guide.md) for API usage, browser JSON compati
 - [Benchmark cases](tests/benchmark-cases.md)
 
 ## Engineering status
-Version 0.4.6 (Public Beta) — experimental spatial soil correlation and point-specific PVD analysis; 53 JavaScript verification tests passing locally. Field validation and convergence studies remain pending. Not a certified design tool. Do not use it as the sole basis for construction, surcharge removal, stability or acceptance decisions. Independent geotechnical review is required. No confidential site records should be committed to this public repository.
+Version 0.4.6 (Public Beta) — experimental spatial soil correlation and point-specific PVD analysis; 56 JavaScript verification tests passing locally. Field validation and convergence studies remain pending. Not a certified design tool. Do not use it as the sole basis for construction, surcharge removal, stability or acceptance decisions. Independent geotechnical review is required. No confidential site records should be committed to this public repository.
 
 Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under MIT.

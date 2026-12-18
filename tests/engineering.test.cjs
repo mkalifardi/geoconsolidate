@@ -156,3 +156,21 @@ test('Spatial settings round-trip; comparison and active analytical inputs use s
  const v=call("(()=>{m=defaults();spatial=spatialExample(m);spatial.method='idw';spatial.allowExtrapolation=true;spatialActivate('SP-01');const q=spatialValidate(JSON.parse(JSON.stringify(spatial)),m);return {method:q.method,exterior:q.allowExtrapolation,active:analyze(m).ultimate,comparison:spatialResults(m,q)[0],section:$('interpsection').innerHTML}})()");
  assert.equal(v.method,'idw');assert.equal(v.exterior,true);near(v.active,v.comparison.ultimate,1e-10);assert.equal(v.comparison.profileSource,'Interpolated');assert.match(v.section,/interp-layer/);assert.match(v.section,/interp-exterior/);assert.match(v.section,/interp-pvd/);
 });
+
+
+test('Spatial A-A uses the actual loading cut and offset embankment height',()=>{
+ const v=call("(()=>{const a={...defaults(),shape:'embankment',length:100,width:50,height:2.5,slope:2};return [spatialCutGeometry(a,{x:0,y:23},'x'),spatialCutGeometry({...a,shape:'circle',radius:10},{x:0,y:6},'x'),spatialCutGeometry({...a,shape:'strip'},{x:0,y:30},'x')]})()");
+ near(v[0].h,1,1e-12);near(v[0].half,50,1e-12);near(v[0].crest,48,1e-12);near(v[1].half,8,1e-12);assert.equal(v[2].intersects,false);
+});
+test('Spatial A-A renders interpreted layers, varying groundwater, nominal drains and matching plan cut',()=>{
+ call("m=defaults();spatial=spatialExample(m);spatial.method='idw';spatial.allowExtrapolation=true;spatial.boreholes[1].gwl=5;spatialActivate('SP-01');$('bhaxis').value='x';diagrams(m,analyze(m))");
+ let svg=call("$('section').innerHTML");for(const cls of ['section-spatial-layer','section-exterior','section-gwl','section-pvd','section-borehole','section-observation'])assert.match(svg,new RegExp(cls));
+ assert.match(svg,/BH-01/);assert.match(svg,/BH-02/);assert.match(svg,/along X/);assert.match(call("$('plan').innerHTML"),/class="spatial-section-cut"/);
+ call("$('bhaxis').value='y';diagrams(m,analyze(m))");assert.match(call("$('section').innerHTML"),/along Y/);assert.match(call("$('plan').innerHTML"),/class="section-cut"/);
+});
+test('Spatial A-A hides unsupported layer fill and marks unknown drain penetration',()=>{
+ call("m=defaults();spatial=spatialExample(m);spatial.method='idw';spatial.allowExtrapolation=false;spatialActivate('SP-01');$('bhaxis').value='x';diagrams(m,analyze(m))");
+ let svg=call("$('section').innerHTML");assert.match(svg,/section-spatial-layer/);assert.doesNotMatch(svg,/class="section-exterior"/);assert.match(svg,/class="section-pvd-unknown"/);
+ call("$('bhaxis').value='y';diagrams(m,analyze(m))");assert.doesNotMatch(call("$('section').innerHTML"),/class="section-spatial-layer"/);
+ call("m.enabled='no';diagrams(m,analyze(m))");assert.doesNotMatch(call("$('section').innerHTML"),/class="section-pvd(-unknown)?"/);
+});
