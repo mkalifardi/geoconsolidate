@@ -89,3 +89,24 @@ test('Spatial plan renders visible grid and fixed coordinate origin',()=>{
  const html=call("$('spmap').innerHTML");
  assert.match(html,/site-grid-line/);assert.match(html,/\(0\.0, 0\.0\)/);assert.match(html,/Grid:/);
 });
+
+
+test('Adding an independent borehole leaves observation assignment unchanged; soil editor selects new profile',()=>{
+ call("m=defaults();spatial=spatialExample(m);spatialActivate('SP-01');spatialAddBorehole()");
+ assert.equal(call('spatial.boreholes.length'),3);assert.equal(call('spatialCurrent().borehole'),'BH-01');assert.equal(call('spatialEditor().id'),'BH-03');
+ call("spatialEditor().layers[0].h=9;spatialCapture()");
+ assert.notEqual(call('m.layers[0].h'),9);assert.equal(call("spatial.boreholes.find(b=>b.id==='BH-03').layers[0].h"),9);
+});
+test('Row coordinate edits update only intended point; new observations use selected profile',()=>{
+ call("spatialEdit('bh','BH-03','x','23');spatialEdit('bh','BH-03','y','-9');spatialAddObservation()");
+ assert.equal(call('spatialCurrent().borehole'),'BH-03');assert.equal(call('m.x'),23);assert.equal(call('m.y'),-9);assert.equal(call('spatialCurrent().monitor.actual'),'');
+ call("spatialEdit('obs','SP-04','x','37')");
+ assert.equal(call('m.x'),37);assert.equal(call("spatial.boreholes.find(b=>b.id==='BH-03').x"),23);
+ assert.match(call("$('spobstable').innerHTML"),/SP-04/);
+});
+test('Selecting borehole on plan preserves observation data and model; selecting observation changes linked profile',()=>{
+ call("spatialChoose('bh','BH-02')");
+ assert.equal(call('spatialEditor().id'),'BH-02');assert.equal(call('spatialCurrent().id'),'SP-04');assert.equal(call('spatialCurrent().borehole'),'BH-03');
+ call("spatialChoose('obs','SP-02')");
+ assert.equal(call('spatialEditor().id'),'BH-02');assert.equal(call('spatialCurrent().id'),'SP-02');assert.match(call("$('spmap').innerHTML"),/data-kind="obs" data-id="SP-02"/);
+});

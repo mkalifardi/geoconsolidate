@@ -15,7 +15,7 @@ Try the application using synthetic or authorized data. Report bugs, calculation
 - Rectangular, square, circular, infinite strip and sloping embankment loads; shape-specific inputs, dimensioned plan and section views, and drawing scale controls.
 - Boussinesq stress distribution, primary NC/OC settlement and staged ramp consolidation.
 - Triangular/square PVD geometry, smear resistance, partial penetration and sensitivity analysis.
-- Multiple borehole profiles, coordinate-linked observation points, independent monitoring histories, shared load/PVD settings, site plan and spatial comparison CSV.
+- Multiple borehole profiles, coordinate-linked observation points, independent monitoring histories, shared load/PVD settings, interactive site plan, editable location rows and spatial comparison CSV.
 - Monitoring CSV paste, interactive Asaoka and conventional hyperbolic regression, forecasts and interval sensitivity, JSON model import/export, results CSV and printable report.
 
 ## Getting started
@@ -44,6 +44,6 @@ See the [Python guide](docs/python-guide.md) for API usage, browser JSON compati
 - [Benchmark cases](tests/benchmark-cases.md)
 
 ## Engineering status
-Version 0.4.5 (Public Beta) — spatial workspace added; 41 JavaScript verification tests passing locally. Field validation and convergence studies remain pending. Not a certified design tool. Do not use it as the sole basis for construction, surcharge removal, stability or acceptance decisions. Independent geotechnical review is required. No confidential site records should be committed to this public repository.
+Version 0.4.5 (Public Beta) — spatial workspace added; 44 JavaScript verification tests passing locally. Field validation and convergence studies remain pending. Not a certified design tool. Do not use it as the sole basis for construction, surcharge removal, stability or acceptance decisions. Independent geotechnical review is required. No confidential site records should be committed to this public repository.
 
 Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under MIT.
