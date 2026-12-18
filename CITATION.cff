@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use GeoConsolidate in your research, please cite the software and record the version and commit used."
+title: "GeoConsolidate: PVD & Preloading Design"
+type: software
+authors:
+  - family-names: Kalifardi
+    given-names: Muhammad
+version: "0.4.6"
+date-released: "2026-12-18"
+license: MIT
+repository-code: "https://github.com/mkalifardi/geoconsolidate"
+url: "https://mkalifardi.github.io/geoconsolidate/"
+abstract: "Open-source analytical screening software for soil consolidation, preloading, prefabricated vertical drains, and observational settlement prediction."
+keywords:
+  - geotechnical engineering
+  - ground improvement
+  - consolidation
+  - prefabricated vertical drains
+  - Asaoka method
+  - hyperbolic method

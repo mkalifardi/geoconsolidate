@@ -34,6 +34,16 @@ python -m unittest discover -s tests -p 'test_python*.py'
 
 See the [Python guide](docs/python-guide.md) for API usage, browser JSON compatibility, monitoring CSV, units and verification limitations.
 
+## Research use and citation
+
+GeoConsolidate is available under the MIT License for academic research, teaching, independent verification and engineering screening. If you use the software in a publication, please cite it and report the exact version and Git commit used.
+
+**Suggested citation (APA):** Kalifardi, M. (2026). *GeoConsolidate: PVD & preloading design* (Version 0.4.6) [Computer software]. GitHub. https://github.com/mkalifardi/geoconsolidate
+
+**In-text citation:** (Kalifardi, 2026).
+
+[Research-use and citation guide](docs/research-and-citation.md) | [Citation metadata (CITATION.cff)](CITATION.cff) | [Bontang case study benchmark](docs/validation/bontang-2012.md)
+
 ## Technical documentation
 - [Theory and equations](docs/calculation-methods.md)
 - [Assumptions and limitations](docs/assumptions-and-limitations.md)
@@ -45,6 +55,6 @@ See the [Python guide](docs/python-guide.md) for API usage, browser JSON compati
 - [Benchmark cases](tests/benchmark-cases.md)
 
 ## Engineering status
-Version 0.4.6 (Public Beta) — experimental spatial soil correlation and point-specific PVD analysis; 56 JavaScript verification tests passing locally. Field validation and convergence studies remain pending. Not a certified design tool. Do not use it as the sole basis for construction, surcharge removal, stability or acceptance decisions. Independent geotechnical review is required. No confidential site records should be committed to this public repository.
+Version 0.4.6 (Public Beta) — experimental spatial soil correlation and point-specific PVD analysis; 58 JavaScript verification tests passing locally. Field validation and convergence studies remain pending. Not a certified design tool. Do not use it as the sole basis for construction, surcharge removal, stability or acceptance decisions. Independent geotechnical review is required. No confidential site records should be committed to this public repository.
 
 Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under MIT.
