@@ -20,6 +20,18 @@ Try the application using synthetic or authorized data. Report bugs, calculation
 ## Getting started
 Open index.html locally in a modern browser. No build process, external libraries, backend or API keys are required. To publish, enable Settings > Pages > Deploy from a branch > main / (root). All shipped inputs are synthetic.
 
+## Python engine (experimental)
+
+Run the same analytical calculations and monitoring regressions locally using Python 3.10+; no third-party Python packages are required. Existing GitHub Pages functionality remains unchanged.
+
+```bash
+python -m geoconsolidate example -o model.json
+python -m geoconsolidate analyze model.json --curve -o results.json
+python -m unittest discover -s tests -p 'test_python*.py'
+```
+
+See the [Python guide](docs/python-guide.md) for API usage, browser JSON compatibility, monitoring CSV, units and verification limitations.
+
 ## Technical documentation
 - [Theory and equations](docs/calculation-methods.md)
 - [Assumptions and limitations](docs/assumptions-and-limitations.md)
