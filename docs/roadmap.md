@@ -1,6 +1,6 @@
 # Roadmap
 
-Current release: 0.4.5 Public Beta. Proposed future releases are subject to engineering review, dependencies and tester feedback. Verification takes priority over expanding scope.
+Current release: 0.4.6 Public Beta. Proposed future releases are subject to engineering review, dependencies and tester feedback. Verification takes priority over expanding scope.
 
 [Development board](https://github.com/users/mkalifardi/projects/2) | [Engineering backlog](https://github.com/mkalifardi/geoconsolidate/issues)
 
@@ -8,7 +8,8 @@ Current release: 0.4.5 Public Beta. Proposed future releases are subject to engi
 |---|---|---|
 | 0.5.0 | Numerical convergence, analytical benchmarks, independent spreadsheet and browser testing; conditional Hyperbolic Method enhancement | #1, #2, #3, #4, #5, #6, [#14](https://github.com/mkalifardi/geoconsolidate/issues/14) |
 | 0.4.5 | Initial multiple-borehole and spatial observation workspace (browser); explicit profile assignments | #7 |
-| 0.6.0 | Spatial extension review, Python batch spatial support, polygon and multiple loading footprints | #7, #8 |
+| 0.4.6 | Experimental correlated-layer IDW and local PVD coverage/settlement | #7 |
+| 0.6.0 | Independent spatial validation, spatial PVD zoning review, Python batch spatial support, polygon and multiple loading footprints | #7, #8 |
 | 0.7.0 | Actual multistage loading, secondary compression, unloading and rebound | #9, #10, #11 |
 | 0.8.0 | Well resistance | #12 |
 | 0.9.0 | Independent field monitoring validation | #13 |

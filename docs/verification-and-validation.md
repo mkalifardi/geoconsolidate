@@ -12,3 +12,6 @@ Verification checks numerical implementation against analytical solutions. Valid
 - Obtain independent geotechnical review before design use.
 
 No passed test results are claimed by this document. Browser end-to-end and field validation remain open.
+
+## Spatial profile estimation (0.4.6)
+Six added regression checks exercise exact measured-profile equivalence, midpoint weighting and local PVD calculation, convex hull classification, exterior opt-in and bounded values, incompatible/duplicate source blocking, and spatial JSON/active-result parity. These are synthetic implementation checks only. Independent stratigraphic correlation, leave-one-out spatial validation and field PVD performance verification are pending.

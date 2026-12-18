@@ -126,3 +126,33 @@ test('Borehole log renderer draws every profile and groundwater, and updates aft
  call("spatialAddBorehole();$('bhaxis').value='y';renderBoreholeLogs()");
  html=call("$('bhlogs').innerHTML");assert.equal((html.match(/class="bh-log sp-marker"/g)||[]).length,3);assert.match(html,/Projected y coordinate/);assert.match(html,/BH-03/);assert.equal(call("$('bhprofile').value"),'BH-03');
 });
+
+
+test('IDW midpoint preserves correlated layer boundaries and averages numerical parameters',()=>{
+ const v=call("(()=>{const a=defaults(),s=spatialExample(a);s.method='idw';const o={...s.observations[0],x:0,y:0},p=spatialResolve(a,s,o);return {p,b:s.boreholes}})()");
+ assert.equal(v.p.status,'Interpolated');near(v.p.weights[0].w,.5,1e-12);near(v.p.weights[1].w,.5,1e-12);
+ for(let i=0;i<v.p.profile.layers.length;i++){near(v.p.profile.layers[i].h,(v.b[0].layers[i].h+v.b[1].layers[i].h)/2,1e-10);near(v.p.profile.layers[i].cc,(v.b[0].layers[i].cc+v.b[1].layers[i].cc)/2,1e-10)}
+});
+test('IDW exact measured borehole reproduces analytical results, midpoint recalculates PVD penetration and settlement',()=>{
+ const v=call("(()=>{const a=defaults(),s=spatialExample(a);s.method='idw';const b=s.boreholes[0],exact={...s.observations[0],x:b.x,y:b.y},mid={...exact,x:0};const direct=analyze(spatialModel(a,b,exact)),same=analyze(spatialPointModel(a,s,exact)),local=spatialPointModel(a,s,mid),model=analyze(local),assigned=analyze(spatialModel(a,b,mid));return {direct,same,model,assigned,c:spatialCoverage(local,model)}})()");
+ near(v.same.ultimate,v.direct.ultimate,1e-10);near(v.same.end,v.direct.end,1e-10);
+ assert.notEqual(v.model.ultimate,v.assigned.ultimate);assert.notEqual(v.model.end,v.assigned.end);
+ assert.ok(v.model.rows.some(r=>r.treated)&&v.model.rows.some(r=>!r.treated));near(v.c.total,v.c.treated+v.c.untreated,1e-12);
+});
+test('Exterior estimates require opt-in and are bounded; two boreholes only support their line inside hull',()=>{
+ const v=call("(()=>{const a=defaults(),s=spatialExample(a);s.method='idw';const o={...s.observations[0],x:0,y:1},blocked=spatialResolve(a,s,o);s.allowExtrapolation=true;const outside=spatialResolve(a,s,o);return {blocked,outside,b:s.boreholes}})()");
+ assert.equal(v.blocked.status,'Unavailable');assert.equal(v.outside.status,'Exterior IDW estimate');
+ for(let i=0;i<v.outside.profile.layers.length;i++){const z=v.outside.profile.layers[i].h,values=v.b.map(b=>b.layers[i].h);assert.ok(z>=Math.min(...values)-1e-10&&z<=Math.max(...values)+1e-10)}
+});
+test('Convex hull classifies non-collinear interior, boundary and exterior',()=>{
+ const v=call("(()=>{const h=spatialHull([{x:0,y:0},{x:10,y:0},{x:0,y:10},{x:2,y:2}]);return [spatialInsideHull(h,2,2),spatialInsideHull(h,5,5),spatialInsideHull(h,8,8)]})()");
+ assert.deepEqual(Array.from(v),[true,true,false]);
+});
+test('Incompatible or duplicate source profiles block interpolation without silent fallback',()=>{
+ const v=call("(()=>{const a=defaults(),s=spatialExample(a);s.method='idw';const o={...s.observations[0],x:0,y:0};s.boreholes[1].layers[0].name='Different';let mismatch=spatialResolve(a,s,o);s.boreholes[1].x=s.boreholes[0].x;s.boreholes[1].y=s.boreholes[0].y;return [mismatch,spatialResolve(a,s,o)]})()");
+ assert.equal(v[0].profile,null);assert.match(v[0].reason,/correlation mismatch/);assert.equal(v[1].profile,null);assert.match(v[1].reason,/Duplicate/);
+});
+test('Spatial settings round-trip; comparison and active analytical inputs use same resolved profile',()=>{
+ const v=call("(()=>{m=defaults();spatial=spatialExample(m);spatial.method='idw';spatial.allowExtrapolation=true;spatialActivate('SP-01');const q=spatialValidate(JSON.parse(JSON.stringify(spatial)),m);return {method:q.method,exterior:q.allowExtrapolation,active:analyze(m).ultimate,comparison:spatialResults(m,q)[0],section:$('interpsection').innerHTML}})()");
+ assert.equal(v.method,'idw');assert.equal(v.exterior,true);near(v.active,v.comparison.ultimate,1e-10);assert.equal(v.comparison.profileSource,'Interpolated');assert.match(v.section,/interp-layer/);assert.match(v.section,/interp-exterior/);assert.match(v.section,/interp-pvd/);
+});

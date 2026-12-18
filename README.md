@@ -6,7 +6,7 @@
 ## Public beta — feedback welcome
 Try the application using synthetic or authorized data. Report bugs, calculation discrepancies, usability issues, feature requests or independent benchmark cases through [structured GitHub issue forms](https://github.com/mkalifardi/geoconsolidate/issues/new/choose). For feedback without a GitHub account, use the [beta feedback form](https://docs.google.com/forms/d/e/1FAIpQLSd5Ks-ivQy-ykoz2Nkq74qACBIatBjNIwyQ0GKEnK9FL1Winw/viewform). A GitHub account is required only to submit public GitHub issues. Issues and attachments are public; do not include confidential or personal information.
 
-[Beta testing guide](docs/beta-testing-guide.md) | [Feedback policy](docs/feedback-policy.md) | [Release notes](docs/releases/v0.4.5.md) | [Automated verification](https://github.com/mkalifardi/geoconsolidate/actions/workflows/verification.yml)
+[Beta testing guide](docs/beta-testing-guide.md) | [Feedback policy](docs/feedback-policy.md) | [Release notes](docs/releases/v0.4.6.md) | [Automated verification](https://github.com/mkalifardi/geoconsolidate/actions/workflows/verification.yml)
 
 [Screenshot workflow](https://github.com/mkalifardi/geoconsolidate/actions/workflows/screenshots.yml) | [Feedback intake and project setup](docs/community-workflow.md) | [Development board](https://github.com/users/mkalifardi/projects/2) | [Engineering backlog](https://github.com/mkalifardi/geoconsolidate/issues)
 
@@ -16,6 +16,7 @@ Try the application using synthetic or authorized data. Report bugs, calculation
 - Boussinesq stress distribution, primary NC/OC settlement and staged ramp consolidation.
 - Triangular/square PVD geometry, smear resistance, partial penetration and sensitivity analysis.
 - Multiple borehole profiles, coordinate-linked observation points, independent monitoring histories, shared load/PVD settings, interactive site plan, editable location rows, projected multi-borehole stratigraphy and spatial comparison CSV.
+- Optional correlated-layer inverse distance weighting (IDW) and interpreted transects; source weights, exterior estimates and local compressible thickness within/outside PVD penetration are identified. Legacy assigned-profile mode remains available.
 - Monitoring CSV paste, interactive Asaoka and conventional hyperbolic regression, forecasts and interval sensitivity, JSON model import/export, results CSV and printable report.
 
 ## Getting started
@@ -44,6 +45,6 @@ See the [Python guide](docs/python-guide.md) for API usage, browser JSON compati
 - [Benchmark cases](tests/benchmark-cases.md)
 
 ## Engineering status
-Version 0.4.5 (Public Beta) — spatial workspace added; 47 JavaScript verification tests passing locally. Field validation and convergence studies remain pending. Not a certified design tool. Do not use it as the sole basis for construction, surcharge removal, stability or acceptance decisions. Independent geotechnical review is required. No confidential site records should be committed to this public repository.
+Version 0.4.6 (Public Beta) — experimental spatial soil correlation and point-specific PVD analysis; 53 JavaScript verification tests passing locally. Field validation and convergence studies remain pending. Not a certified design tool. Do not use it as the sole basis for construction, surcharge removal, stability or acceptance decisions. Independent geotechnical review is required. No confidential site records should be committed to this public repository.
 
 Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under MIT.

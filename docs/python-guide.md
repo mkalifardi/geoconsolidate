@@ -115,5 +115,5 @@ not evaluate stability, bearing capacity, groundwater changes, staged unloading,
 post-removal residual settlement, creep or well resistance, and must not be the
 sole basis for field acceptance or surcharge removal.
 
-## Spatial JSON (browser 0.4.5)
-The browser exports a versioned `spatial` object with all boreholes, observations and active ID, alongside the legacy top-level fields for the active observation. The Python CLI currently calculates the top-level active observation only, not all locations. For independent batch studies, construct one model per observation with its explicitly assigned soil profile and coordinates. No spatial interpolation is performed.
+## Spatial JSON (browser 0.4.6)
+The browser exports a versioned `spatial` object with all boreholes, observations and active ID, alongside the legacy top-level fields for the active observation. The Python CLI currently calculates the top-level active observation only, not all locations. For v0.4.6, the top-level snapshot contains the resolved active soil profile (assigned, measured, interpolated or exterior estimate). The Python engine does not independently perform spatial interpolation; use the browser to resolve a spatial profile first. The spatial object preserves the method and exterior option, but the Python CLI calculates the single snapshot only.
