@@ -28,7 +28,7 @@ const fs = require('node:fs');
     if(layout.table>layout.wrapper+1&&!['auto','scroll'].includes(layout.scroll))throw Error('Sensitivity overflow not scrollable at '+width);
   }
   await page.setViewportSize({width:1440,height:1000});
-  await page.locator('.monitor-interval').screenshot({path:'screenshots/08-interval-sensitivity.png'});
+  await page.locator('.monitor-interval').filter({has:page.locator('#asensitivity')}).screenshot({path:'screenshots/08-interval-sensitivity.png'});
   await page.locator('#monitor').screenshot({path:'screenshots/07-asaoka.png'});
   await page.locator('#aexample').click();
   await page.locator('#amon').click();
