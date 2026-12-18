@@ -43,3 +43,31 @@ test('Hyperbolic rejects invalid datum, duplicates, insufficient and nonphysical
 test('Shared example produces valid distinct estimates',()=>{call("document.getElementById('aexample').onclick()");assert.match(call("document.getElementById('asaoka').textContent"),/ultimate 490\.18 mm/);assert.match(call("document.getElementById('hstatus').textContent"),/ultimate 551\.61 mm/);assert.match(call("document.getElementById('hcompare').innerHTML"),/551\.61/)});
 
 test('Invalid Asaoka does not display accepted fit while hyperbolic remains valid',()=>{call("document.getElementById('actual').value=[0,3,7,14,21,35,49,70,91,120,160,210].map(t=>[t,t/(.1+.002*t)].join(',')).join('\\n');document.getElementById('astart').value=0;document.getElementById('aend').value='';document.getElementById('hstart').value='';document.getElementById('hend').value='';document.getElementById('hday').value=0;document.getElementById('hsettle').value=0;monitoring()");assert.match(call("document.getElementById('asaoka').textContent"),/not valid/);assert.match(call("document.getElementById('hstatus').textContent"),/ultimate 500\.00 mm/);assert.doesNotMatch(call("document.getElementById('aregression').innerHTML"),/>Fit</)});
+
+
+test('Spatial legacy defaults produce exactly the single location calculation',()=>{
+ const r=call("(()=>{const a=defaults(),s=spatialLegacy(a,spatialMonitorDefaults());return [analyze(a),spatialResults(a,s)[0]]})()");
+ near(r[1].ultimate,r[0].ultimate,1e-10);near(r[1].end,r[0].end,1e-10);near(r[1].U,r[0].U,1e-12);
+});
+test('Spatial example has distinct independent profiles, shared borehole and missing monitoring',()=>{
+ const r=call("(()=>{const a=defaults(),s=spatialExample(a);return spatialResults(a,s)})()");
+ assert.equal(r.length,3);assert.equal(r[0].borehole,r[2].borehole);assert.notEqual(r[0].borehole,r[1].borehole);
+ assert.ok(r[1].ultimate>r[0].ultimate);near(r[1].asaoka/r[0].asaoka,1.25,1e-8);near(r[1].hyperbolic/r[0].hyperbolic,1.25,1e-8);
+ assert.equal(r[2].asaokaStatus,'No readings');assert.ok(Number.isNaN(r[2].asaoka));assert.equal(r[0].distance,2);
+});
+test('Spatial JSON round trip and independent monitoring windows',()=>{
+ const r=call("(()=>{const a=defaults(),s=spatialExample(a);s.active='SP-02';s.observations[1].monitor.hend='210';const t=spatialValidate(JSON.parse(JSON.stringify(s)),a);return [JSON.stringify(s)===JSON.stringify(t),spatialResults(a,t)]})()");
+ assert.equal(r[0],true);assert.equal(r[1][0].hyperbolicDay,280);assert.equal(r[1][1].hyperbolicDay,210);
+});
+test('Spatial import rejects duplicate IDs, missing profile, invalid layers and coordinates',()=>{
+ for(const bad of ["s.boreholes[1].id=s.boreholes[0].id","s.observations[0].borehole='missing'","s.boreholes[0].layers[0].h=-1","s.observations[0].x=NaN","s.active='missing'"]){
+ assert.throws(()=>call("(()=>{const a=defaults(),s=spatialExample(a);"+bad+";spatialValidate(s,a)})()"),/Invalid/);}
+});
+test('Spatial coordinates control footprint and exclude radial drainage outside',()=>{
+ const r=call("(()=>{const a=defaults(),s=spatialLegacy(a,spatialMonitorDefaults()),o=s.observations[0];o.x=1000;return [spatialResults(a,s)[0],analyze(spatialModel(a,s.boreholes[0],o))]})()");
+ assert.equal(r[0].inside,false);assert.ok(r[1].rows.every(l=>!l.treated));near(r[0].ultimate,r[1].ultimate,1e-10)
+});
+test('Spatial invalid monitoring data is isolated to the affected point',()=>{
+ const r=call("(()=>{const a=defaults(),s=spatialExample(a);s.observations[0].monitor.actual='0,0\\n0,1';return spatialResults(a,s)})()");
+ assert.equal(r[0].asaokaStatus,'Invalid data');assert.equal(r[1].asaokaStatus,'Valid');assert.equal(r[1].hyperbolicStatus,'Valid');
+});

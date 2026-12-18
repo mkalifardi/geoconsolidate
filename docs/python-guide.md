@@ -114,3 +114,6 @@ convergence, engineering review and field validation remain required. It does
 not evaluate stability, bearing capacity, groundwater changes, staged unloading,
 post-removal residual settlement, creep or well resistance, and must not be the
 sole basis for field acceptance or surcharge removal.
+
+## Spatial JSON (browser 0.4.5)
+The browser exports a versioned `spatial` object with all boreholes, observations and active ID, alongside the legacy top-level fields for the active observation. The Python CLI currently calculates the top-level active observation only, not all locations. For independent batch studies, construct one model per observation with its explicitly assigned soil profile and coordinates. No spatial interpolation is performed.
