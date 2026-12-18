@@ -174,3 +174,19 @@ test('Spatial A-A hides unsupported layer fill and marks unknown drain penetrati
  call("$('bhaxis').value='y';diagrams(m,analyze(m))");assert.doesNotMatch(call("$('section').innerHTML"),/class="section-spatial-layer"/);
  call("m.enabled='no';diagrams(m,analyze(m))");assert.doesNotMatch(call("$('section').innerHTML"),/class="section-pvd(-unknown)?"/);
 });
+
+ 
+// Bontang case study: graph-digitized data from Nawir et al. (2012), Figs. 10–11.
+// These are deterministic replay checks, NOT acceptance against raw field data.
+function bontangPoints(id){const csv=fs.readFileSync('examples/validation/bontang-2012-'+id+'.csv','utf8');const p=call('parseMonitoring('+JSON.stringify(csv)+')');assert.equal(p.errors.length,0);return p.points}
+test('Bontang SP-8: final-stage replay, both observational fits',()=>{
+ const p=bontangPoints('sp-8'),a=call('fitAsaoka('+JSON.stringify(p)+',45,68,1)'),h=call('fitHyperbolic('+JSON.stringify(p)+',45,68,45,460)');
+ assert.equal(a.valid,true);assert.equal(h.valid,true);near(a.ult,652.5671770060798,1e-6);near(h.ult,705.4093271130648,1e-6);near(a.b,.9136924057448655,1e-9);
+ assert.equal(a.samples.length,24);assert.equal(h.pairs.length,22);
+});
+test('Bontang SP-18: final-stage replay and sensitivity to the baseline',()=>{
+ const p=bontangPoints('sp-18'),j=JSON.stringify(p),a=call('fitAsaoka('+j+',53,67,1)'),h=call('fitHyperbolic('+j+',53,67,53,151.1)');
+ assert.equal(a.valid,true);assert.equal(h.valid,true);near(a.ult,202.55572523040817,1e-6);near(h.ult,219.22212229668676,1e-6);
+ const prior=call('fitAsaoka('+j+',52,67,1)'),late=call('fitAsaoka('+j+',57,67,1)');
+ assert.equal(prior.valid,false);assert.ok(prior.ult<p.at(-1)[1]);assert.equal(late.valid,false);assert.ok(late.b>1);
+});
