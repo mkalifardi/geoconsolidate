@@ -6,7 +6,8 @@ authors:
   - family-names: Kalifardi
     given-names: Muhammad
 version: "0.4.6"
-date-released: "2026-12-18"
+date-released: "2026-12-19"
+doi: "10.5281/zenodo.25406290"
 license: MIT
 repository-code: "https://github.com/mkalifardi/geoconsolidate"
 url: "https://mkalifardi.github.io/geoconsolidate/"

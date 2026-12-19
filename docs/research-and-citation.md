@@ -6,11 +6,11 @@ GeoConsolidate is available for use in academic research, teaching, independent 
 
 **APA style**
 
-Kalifardi, M. (2026). *GeoConsolidate: Ground improvement & consolidation analysis* (Version 0.4.6) [Computer software]. GitHub. https://github.com/mkalifardi/geoconsolidate
+Kalifardi, M. (2026). *GeoConsolidate: Ground Improvement & Consolidation Analysis* (Version v0.4.6) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25406290
 
 **IEEE style**
 
-M. Kalifardi, *GeoConsolidate: Ground Improvement & Consolidation Analysis*, ver. 0.4.6, 2026. [Computer software]. Available: https://github.com/mkalifardi/geoconsolidate
+M. Kalifardi, *GeoConsolidate: Ground Improvement & Consolidation Analysis*, ver. 0.4.6, 2026, Zenodo. doi: 10.5281/zenodo.25406290.
 
 **BibTeX**
 
@@ -20,14 +20,25 @@ M. Kalifardi, *GeoConsolidate: Ground Improvement & Consolidation Analysis*, ver
   title        = {{GeoConsolidate}: Ground Improvement \& Consolidation Analysis},
   year         = {2026},
   howpublished = {Computer software, version 0.4.6 (Public Beta)},
-  url          = {https://github.com/mkalifardi/geoconsolidate},
+  doi          = {10.5281/zenodo.25406290},
+  url          = {https://doi.org/10.5281/zenodo.25406290},
+  publisher    = {Zenodo},
   note         = {MIT License}
 }
 ```
 
 **In-text citation:** (Kalifardi, 2026).
 
-Machine-readable citation metadata: [CITATION.cff](../CITATION.cff). GitHub provides citation export through its repository citation control. Adapt these examples to the journal's required style and to the actual software version used. The project recognizes contributions through its repository history. No DOI is assigned in this citation; do not invent one.
+Machine-readable citation metadata: [CITATION.cff](../CITATION.cff). GitHub provides citation export through its repository citation control. Adapt these examples to the journal's required style and to the actual software version used. The project recognizes contributions through its repository history. The verified Zenodo archive was published on 19 December 2026.
+
+## Persistent identifiers
+
+| Identifier | DOI | Use |
+|---|---|---|
+| Version v0.4.6 | [10.5281/zenodo.25406290](https://doi.org/10.5281/zenodo.25406290) | Cite the exact archived release in research. |
+| Concept (all versions) | [10.5281/zenodo.25406289](https://doi.org/10.5281/zenodo.25406289) | Refer to the evolving project across releases. |
+
+Archived source: [GitHub tag v0.4.6](https://github.com/mkalifardi/geoconsolidate/tree/v0.4.6), commit [`8b2c8f6cf995abb80be52f9436b5ed32628e3c90`](https://github.com/mkalifardi/geoconsolidate/commit/8b2c8f6cf995abb80be52f9436b5ed32628e3c90). The DOI identifies that immutable archive, not changes made to the main branch afterward. For each future release, use its own version DOI; update or remove the prior version DOI from `CITATION.cff` before packaging a new release, then add the new verified DOI after archiving.
 
 The subtitle was previously *PVD & Preloading Design*. Earlier citations remain valid for the corresponding software snapshot; the software name, repository URL and version history are unchanged.
 
