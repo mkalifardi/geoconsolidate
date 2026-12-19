@@ -6,18 +6,18 @@ GeoConsolidate is available for use in academic research, teaching, independent 
 
 **APA style**
 
-Kalifardi, M. (2026). *GeoConsolidate: PVD & preloading design* (Version 0.4.6) [Computer software]. GitHub. https://github.com/mkalifardi/geoconsolidate
+Kalifardi, M. (2026). *GeoConsolidate: Ground improvement & consolidation analysis* (Version 0.4.6) [Computer software]. GitHub. https://github.com/mkalifardi/geoconsolidate
 
 **IEEE style**
 
-M. Kalifardi, *GeoConsolidate: PVD & Preloading Design*, ver. 0.4.6, 2026. [Computer software]. Available: https://github.com/mkalifardi/geoconsolidate
+M. Kalifardi, *GeoConsolidate: Ground Improvement & Consolidation Analysis*, ver. 0.4.6, 2026. [Computer software]. Available: https://github.com/mkalifardi/geoconsolidate
 
 **BibTeX**
 
 ```bibtex
 @misc{kalifardi2026geoconsolidate,
   author       = {Kalifardi, Muhammad},
-  title        = {{GeoConsolidate}: PVD \& Preloading Design},
+  title        = {{GeoConsolidate}: Ground Improvement \& Consolidation Analysis},
   year         = {2026},
   howpublished = {Computer software, version 0.4.6 (Public Beta)},
   url          = {https://github.com/mkalifardi/geoconsolidate},
@@ -28,6 +28,8 @@ M. Kalifardi, *GeoConsolidate: PVD & Preloading Design*, ver. 0.4.6, 2026. [Comp
 **In-text citation:** (Kalifardi, 2026).
 
 Machine-readable citation metadata: [CITATION.cff](../CITATION.cff). GitHub provides citation export through its repository citation control. Adapt these examples to the journal's required style and to the actual software version used. The project recognizes contributions through its repository history. No DOI is assigned in this citation; do not invent one.
+
+The subtitle was previously *PVD & Preloading Design*. Earlier citations remain valid for the corresponding software snapshot; the software name, repository URL and version history are unchanged.
 
 ## Reporting the software in a paper
 

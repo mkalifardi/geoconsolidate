@@ -1,5 +1,5 @@
 # GeoConsolidate
-**PVD & Preloading Design** — an open-source, browser-based analytical screening tool for preloading and prefabricated vertical drains (PVD).
+**Ground Improvement & Consolidation Analysis** — an open-source, browser-based analytical screening tool for ground improvement, soil consolidation, PVD and preloading, spatial stratigraphy, and settlement monitoring.
 
 [Launch application](https://mkalifardi.github.io/geoconsolidate/) | [Calculation methods](docs/calculation-methods.md) | [User guide](docs/user-guide.md) | [Verification](docs/verification-and-validation.md)
 
@@ -38,7 +38,7 @@ See the [Python guide](docs/python-guide.md) for API usage, browser JSON compati
 
 GeoConsolidate is available under the MIT License for academic research, teaching, independent verification and engineering screening. If you use the software in a publication, please cite it and report the exact version and Git commit used.
 
-**Suggested citation (APA):** Kalifardi, M. (2026). *GeoConsolidate: PVD & preloading design* (Version 0.4.6) [Computer software]. GitHub. https://github.com/mkalifardi/geoconsolidate
+**Suggested citation (APA):** Kalifardi, M. (2026). *GeoConsolidate: Ground improvement & consolidation analysis* (Version 0.4.6) [Computer software]. GitHub. https://github.com/mkalifardi/geoconsolidate
 
 **In-text citation:** (Kalifardi, 2026).
 

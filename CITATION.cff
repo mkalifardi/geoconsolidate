@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use GeoConsolidate in your research, please cite the software and record the version and commit used."
-title: "GeoConsolidate: PVD & Preloading Design"
+title: "GeoConsolidate: Ground Improvement & Consolidation Analysis"
 type: software
 authors:
   - family-names: Kalifardi
